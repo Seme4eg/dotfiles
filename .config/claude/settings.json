@@ -1,4 +1,15 @@
 {
+  "env": {
+    "DISABLE_AUTOUPDATER": "1",
+    "CAVEMAN_HOME": "/home/earthian/.local/share/caveman",
+    "ANTHROPIC_BASE_URL": "http://127.0.0.1:8787/w/claude",
+    "_CLAUDE_CODE_ASSUME_FIRST_PARTY_BASE_URL": "1",
+    "ENABLE_TOOL_SEARCH": "auto",
+    "ANTHROPIC_CUSTOM_MODEL_OPTION": "caveman-auto[1m]",
+    "ANTHROPIC_CUSTOM_MODEL_OPTION_NAME": "Auto",
+    "ANTHROPIC_CUSTOM_MODEL_OPTION_DESCRIPTION": "Caveman pick model + effort each turn. Hard ask, big brain. Easy ask, save rocks.",
+    "ANTHROPIC_CUSTOM_MODEL_OPTION_SUPPORTED_CAPABILITIES": "effort,max_effort,xhigh_effort,thinking,adaptive_thinking,interleaved_thinking"
+  },
   "permissions": {
     "deny": [
       "Read(./.env)"
@@ -14,6 +25,15 @@
             "command": "cat \"$HOME\"/.config/claude/plugins/cache/karpathy-skills/andrej-karpathy-skills/*/skills/karpathy-guidelines/SKILL.md 2>/dev/null || true"
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/home/earthian/.local/share/caveman/bin/caveman-proxy' native-hook claude --adapter '/home/earthian/.local/share/caveman/cli/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js' --node '/usr/bin/node'",
+            "timeout": 30
+          }
+        ]
       }
     ],
     "Stop": [
@@ -24,6 +44,122 @@
             "command": "say -e 'claude done'"
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/home/earthian/.local/share/caveman/bin/caveman-proxy' native-hook claude --adapter '/home/earthian/.local/share/caveman/cli/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js' --node '/usr/bin/node'",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/home/earthian/.local/share/caveman/bin/caveman-proxy' native-hook claude --adapter '/home/earthian/.local/share/caveman/cli/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js' --node '/usr/bin/node'",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/home/earthian/.local/share/caveman/bin/caveman-proxy' native-hook claude --adapter '/home/earthian/.local/share/caveman/cli/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js' --node '/usr/bin/node'",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/usr/bin/node' '/home/earthian/.local/share/caveman/cli/bin/caveman' shrink-hook",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/earthian/.local/share/caveman-blocks/bin/caveman-blocks hook --harness claude",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/home/earthian/.local/share/caveman/bin/caveman-proxy' native-hook claude --adapter '/home/earthian/.local/share/caveman/cli/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js' --node '/usr/bin/node'",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/home/earthian/.local/share/caveman/bin/caveman-proxy' native-hook claude --adapter '/home/earthian/.local/share/caveman/cli/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js' --node '/usr/bin/node'",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/home/earthian/.local/share/caveman/bin/caveman-proxy' native-hook claude --adapter '/home/earthian/.local/share/caveman/cli/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js' --node '/usr/bin/node'",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/home/earthian/.local/share/caveman/bin/caveman-proxy' native-hook claude --adapter '/home/earthian/.local/share/caveman/cli/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js' --node '/usr/bin/node'",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/home/earthian/.local/share/caveman/bin/caveman-proxy' native-hook claude --adapter '/home/earthian/.local/share/caveman/cli/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js' --node '/usr/bin/node'",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/home/earthian/.local/share/caveman/bin/caveman-proxy' native-hook claude --adapter '/home/earthian/.local/share/caveman/cli/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js' --node '/usr/bin/node'",
+            "timeout": 30
+          }
+        ]
       }
     ]
   },
@@ -32,18 +168,11 @@
     "command": "bash \"/home/earthian/.config/claude/hooks/statusline.sh\""
   },
   "enabledPlugins": {
-    "caveman@caveman": true,
     "andrej-karpathy-skills@karpathy-skills": true,
     "gopls-lsp@claude-plugins-official": true,
     "lua-lsp@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
-    "caveman": {
-      "source": {
-        "source": "github",
-        "repo": "JuliusBrussee/caveman"
-      }
-    },
     "karpathy-skills": {
       "source": {
         "source": "github",
@@ -57,13 +186,13 @@
       }
     }
   },
-  "skipWorkflowUsageWarning": true,
-  "theme": "dark",
+  "effortLevel": "high",
   "modelSettings": {
     "claude-opus-5-5": {
       "effortLevel": "high"
     }
   },
-  "effortLevel": "high",
+  "skipWorkflowUsageWarning": true,
+  "theme": "dark",
   "editorMode": "vim"
 }

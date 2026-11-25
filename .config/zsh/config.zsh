@@ -68,6 +68,7 @@ export PARALLEL_HOME="$XDG_CONFIG_HOME"/parallel
 export PSQL_HISTORY="$XDG_STATE_HOME/psql_history"
 export WGETRC="$XDG_CONFIG_HOME/wgetrc"
 export CLAUDE_CONFIG_DIR="$XDG_CONFIG_HOME"/claude
+export CAVEMAN_HOME="$XDG_DATA_HOME"/caveman
 
 . "${ZDOTDIR}"/secrets.zsh
 
@@ -80,6 +81,7 @@ path=(
   $XDG_CONFIG_HOME/emacs/bin # $EMACSDIR? not defined
   $XDG_CONFIG_HOME/rofi/scripts
   $PNPM_HOME
+  ~/.local/share/caveman/cli/bin
   $path
 )
 export PATH
