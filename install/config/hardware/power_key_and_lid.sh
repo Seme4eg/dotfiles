@@ -22,7 +22,9 @@ n=$(cat /sys/class/drm/card*-*/status 2>/dev/null | grep -wc connected)
 [ "$n" -gt 1 ] && exit 0 # docked (external present) → stay awake
 
 # detached transient timer — independent of this hook's cgroup
-systemd-run --on-active=2 systemctl sleep
+# lid re-checked when it fires: after suspend-then-hibernate's RTC wake the
+# timer only fires on resume from hibernation, when the lid may be open
+systemd-run --on-active=2 sh -c 'grep -qw closed /proc/acpi/button/lid/*/state && systemctl sleep'
 exit 0
 EOF
 sudo chmod +x /usr/lib/systemd/system-sleep/relid-suspend
