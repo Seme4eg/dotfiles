@@ -44,7 +44,10 @@ else
   wal -n -q -i "$wp" --saturate 0.3
 fi
 
-agsv1 -r "theme = '$theme'"
+# only talk to a running ags: with no instance `agsv1 -r` starts its own, which
+# blocks this script and leaves ags.service looping on "already running"
+busctl --user status com.github.Aylur.ags.ags >/dev/null 2>&1 &&
+  agsv1 -r "theme = '$theme'"
 
 # gtk themes update
 cp -f ~/.cache/wal/gtk-colors.css ~/.config/gtk-3.0/gtk.css
