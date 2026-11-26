@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "TripAdvisor → Google Maps",
+  "version": "1.0",
+  "description": "Adds Maps links to TripAdvisor; opens them in an already-open Google Maps tab.",
+  "host_permissions": ["https://www.google.com/maps*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{
+    "matches": [
+      "https://www.tripadvisor.com/*",
+      "https://www.tripadvisor.co.uk/*",
+      "https://www.tripadvisor.ca/*",
+      "https://www.tripadvisor.com.au/*",
+      "https://www.tripadvisor.ie/*",
+      "https://www.tripadvisor.se/*",
+      "https://www.tripadvisor.ch/*",
+      "https://www.tripadvisor.de/*",
+      "https://www.tripadvisor.at/*",
+      "https://www.tripadvisor.fr/*",
+      "https://www.tripadvisor.it/*",
+      "https://www.tripadvisor.es/*",
+      "https://www.tripadvisor.nl/*",
+      "https://www.tripadvisor.dk/*",
+      "https://www.tripadvisor.com.hk/*",
+      "https://www.tripadvisor.ru/*"
+    ],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }]
+}

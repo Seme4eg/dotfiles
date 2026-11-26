@@ -8,3 +8,5 @@
 - =~/.config/brave-origin-flags.conf= holds Brave launch flags (read by
   =/usr/bin/brave-origin=). Enables =WebRtcPipeWireCamera= so the laptop camera
   works via PipeWire, needs =pipewire-libcamera= package
+- =extensions/= holds own unpacked extensions: on =brave://extensions= enable
+  Developer mode, "Load unpacked", pick each subdir
