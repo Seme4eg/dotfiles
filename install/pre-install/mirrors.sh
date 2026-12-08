@@ -1,3 +1,2 @@
-sudo pacman -Sy
-sudo pacman -S --noconfirm rate-mirrors
+sudo pacman -Syu --needed --noconfirm rate-mirrors
 update_mirrors

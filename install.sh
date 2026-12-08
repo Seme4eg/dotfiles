@@ -24,4 +24,7 @@ $USER ALL=(ALL) NOPASSWD: /usr/bin/reboot
 EOF
 sudo chmod 440 /etc/sudoers.d/99-dotfiles-installer-reboot
 
-sudo reboot 2>/dev/null
+read -rp 'Reboot now? [y/N] ' answer || true
+if [[ $answer == [yY] ]]; then
+  sudo reboot 2>/dev/null
+fi

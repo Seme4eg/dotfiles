@@ -1,6 +1,7 @@
 # enable and start all user systemd services
 
-find $HOME/.config/systemd/user/ -type f -printf "%f\n" |
+# skip templates (foo@.service), they need an instance name
+find $HOME/.config/systemd/user/ -type f ! -name '*@.*' -printf "%f\n" |
   xargs -I {} systemctl --user enable --now {}
 
 systemctl --user enable --now syncthing.service

@@ -5,7 +5,8 @@ set -e
 FIRST_RUN_MODE=~/.local/state/first-run.mode
 
 if [ -f "$FIRST_RUN_MODE" ]; then
-  rm -f "$FIRST_RUN_MODE"
+  # temporary sudo rule goes away even if a step fails
+  trap 'sudo rm -f /etc/sudoers.d/first-run' EXIT
 
   bash $DOTFILES_PATH/install/first-run/cleanhome.sh
   bash $DOTFILES_PATH/install/first-run/mpd.sh
@@ -16,5 +17,6 @@ if [ -f "$FIRST_RUN_MODE" ]; then
   # XXX:
   # bash "$OMARCHY_PATH/install/first-run/dns-resolver.sh"
 
-  sudo rm -f /etc/sudoers.d/first-run
+  # marker last, so a failed run is retried on next login
+  rm -f "$FIRST_RUN_MODE"
 fi

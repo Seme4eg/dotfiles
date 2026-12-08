@@ -6,7 +6,4 @@ rm -rf $HOME/Public
 rm -rf $HOME/Templates
 rm -rf $HOME/Videos
 rm -rf $HOME/.npm
-ls .bash* | xargs rm
-rm .lesshst
-rm .viminfo
-rm .wget-hsts
+rm -f .bash* .lesshst .viminfo .wget-hsts

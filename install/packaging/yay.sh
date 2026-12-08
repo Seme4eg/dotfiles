@@ -1,10 +1,12 @@
 export YAYDIR=$HOME/.cache/yay
-if [ -d "$YAYDIR" ]; then
-  rm -rf $YAYDIR
-fi
+# bootstrap only: once installed yay updates itself and YAYDIR is its build cache
+if ! command -v yay >/dev/null; then
+  if [ -d "$YAYDIR" ]; then
+    rm -rf $YAYDIR
+  fi
 
-mkdir -p $YAYDIR
-git clone https://aur.archlinux.org/yay.git $YAYDIR
-sudo pacman -Syy
-cd $YAYDIR && makepkg -si --noconfirm
+  mkdir -p $YAYDIR
+  git clone https://aur.archlinux.org/yay.git $YAYDIR
+  (cd $YAYDIR && makepkg -si --noconfirm)
+fi
 yay --version

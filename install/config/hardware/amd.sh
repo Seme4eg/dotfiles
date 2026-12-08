@@ -7,25 +7,19 @@
 # more performance. To check which drivers are used: 'vulkaninfo --summary' ->
 # driverID should be 'DRIVER_ID_MESA_RADV', not 'DRIVER_ID_AMD_OPEN_SOURCE'
 # support for vulkan api
-sudo pacman -S --noconfirm --needed --asdeps mesa mesa-utils lib32-mesa mesa-vdpau \
+sudo pacman -S --noconfirm --needed --asdeps mesa mesa-utils lib32-mesa \
   libva-mesa-driver vulkan-radeon lib32-vulkan-radeon
-yay -S --noconfirm amdgpu_top-bin
-vulkaninfo --summary | grep -q OPEN_SOURCE && sudo pacman -Rns amdvlk lib32-amdvlk
+yay -S --needed --noconfirm amdgpu_top-bin
+vulkaninfo --summary | grep -q AMD_OPEN_SOURCE && sudo pacman -Rns amdvlk lib32-amdvlk
 
 # --- Udev rule to prevent my eGPU being slow on re-plug: ---
 
-AMD_GPU_ID=$(lspci -d ::03xx | grep 'AMD' | cut -f1 -d' ')
-
-if [ -z $AMD_GPU_ID ]; then
-  echo NO AMD GPU connected
-  exit 1
-fi
-
-# Disable AMD GPU power management to prevent lock-ups after wake
+# Disable AMD GPU power management to prevent lock-ups after wake.
+# Matches by vendor + display class, so the eGPU needn't be plugged in now.
 RULE_PATH="/etc/udev/rules.d/99-amd-gpu-power.rules"
 UDEV_RULE="$(
   cat <<EOF
-SUBSYSTEM=="pci", ATTR{vendor}=="0x1002", ATTR{device}=="$AMD_GPU_ID", ATTR{power/control}="on"
+SUBSYSTEM=="pci", ATTR{vendor}=="0x1002", ATTR{class}=="0x03*", ATTR{power/control}="on"
 EOF
 )"
 

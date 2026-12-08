@@ -1,3 +1,6 @@
+# git-crypt, submodules and stow work relative to the repo
+cd $DOTFILES_PATH
+
 source $DOTFILES_PATH/install/config/git-crypt.sh
 source $DOTFILES_PATH/install/config/config.sh
 

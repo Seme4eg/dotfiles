@@ -8,7 +8,8 @@ mkdir -p $HOME/.cache/msmtp
 # https://github.com/lutris/docs/blob/master/WineDependencies.md#archendeavourosmanjaroother-arch-derivatives
 mkdir -p $HOME/.local/share/wineprefixes
 
-git submodule update --init --recursive
+# --merge: don't detach submodules whose branch is ahead of the recorded commit
+git submodule update --init --recursive --merge
 
 stow .
 

@@ -2,18 +2,20 @@
 wal -n -q -i "$DOTFILES_PATH/assets/wallpaper.jpg" --saturate 0.3
 
 # gtk theme
-THEME=$(shell gsettings get org.gnome.desktop.interface gtk-theme | tr -d "'")
-ICONS=$(shell gsettings get org.gnome.desktop.interface icon-theme | tr -d "'")
+THEME=$(gsettings get org.gnome.desktop.interface gtk-theme | tr -d "'")
+ICONS=$(gsettings get org.gnome.desktop.interface icon-theme | tr -d "'")
 wpg-install.sh -G
 # apply theme
 nwg-look -a
 
 # Fix for theming in flatpak applications:
 # source: https://web.archive.org/web/20230106121332/https://itsfoss.com/flatpak-app-apply-theme/
-sudo flatpak override --filesystem=$HOME/.local/share/themes
-sudo flatpak override --filesystem=$HOME/.local/share/icons
-sudo flatpak override --env=GTK_THEME=$THEME
-sudo flatpak override --env=ICON_THEME=$ICONS
+if command -v flatpak >/dev/null; then
+  sudo flatpak override --filesystem=$HOME/.local/share/themes
+  sudo flatpak override --filesystem=$HOME/.local/share/icons
+  sudo flatpak override --env=GTK_THEME=$THEME
+  sudo flatpak override --env=ICON_THEME=$ICONS
+fi
 
 # setup cursor icons
 CURSOR_DIR=$DOTFILES_PATH/.local/share/icons
