@@ -2,6 +2,7 @@
 .config/imapnotify/* filter=git-crypt diff=git-crypt
 .config/syncthing/config.xml filter=git-crypt diff=git-crypt
 .config/msmtp/config filter=git-crypt diff=git-crypt
+.config/heroic/store/config.json filter=git-crypt diff=git-crypt
 .config/pam-gnupg filter=git-crypt diff=git-crypt
 .config/mutt/* filter=git-crypt diff=git-crypt
 .config/v2raya/config.json filter=git-crypt diff=git-crypt

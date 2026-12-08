@@ -20,6 +20,9 @@
 /.config/gthumb/
 /.config/heroic/*
 !/.config/heroic/config.json
+!/.config/heroic/store/
+/.config/heroic/store/*
+!/.config/heroic/store/config.json
 !/.config/heroic/hidden.png
 !/.config/heroic/readme.org
 /.config/Thunar/
@@ -74,3 +77,4 @@
 !/.config/claude/skill
 /.local/bin/claude
 /.config/Proxy Studios/
+/.config/codex/
