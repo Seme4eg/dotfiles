@@ -74,6 +74,8 @@ hl.config({
     layout = "monocle",    -- dwindle / master / scrolling / monocle
     allow_tearing = false, -- DON'T TURN IT ON, breaks games fps
   },
+  -- enable hyprland default permission system
+  { ecosystem = { enforce_permissions = true } },
   decoration = {
     rounding = 13,
     rounding_power = 4,
