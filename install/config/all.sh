@@ -19,7 +19,6 @@ source $DOTFILES_PATH/install/config/ssh-flakiness.sh
 
 # apps
 source $DOTFILES_PATH/install/config/emacs.sh
-source $DOTFILES_PATH/install/config/ags.sh
 source $DOTFILES_PATH/install/config/go.sh
 source $DOTFILES_PATH/install/config/earlyoom.sh
 source $DOTFILES_PATH/install/config/steam.sh
@@ -28,6 +27,8 @@ source $DOTFILES_PATH/install/config/steam.sh
 source $DOTFILES_PATH/install/config/pam-gnupg.sh
 source $DOTFILES_PATH/install/config/pnpm.sh
 source $DOTFILES_PATH/install/config/theme.sh
+# after theme.sh: ags styles import wal's colors.scss
+source $DOTFILES_PATH/install/config/ags.sh
 source $DOTFILES_PATH/install/config/dash.sh
 source $DOTFILES_PATH/install/config/vnc.sh
 source $DOTFILES_PATH/install/config/tailscale.sh

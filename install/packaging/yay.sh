@@ -7,6 +7,7 @@ if ! command -v yay >/dev/null; then
 
   mkdir -p $YAYDIR
   git clone https://aur.archlinux.org/yay.git $YAYDIR
-  (cd $YAYDIR && makepkg -si --noconfirm)
+  # repo makepkg.conf (!debug): ~/.config isn't stowed yet
+  (cd $YAYDIR && XDG_CONFIG_HOME=$DOTFILES_PATH/.config makepkg -si --noconfirm)
 fi
 yay --version

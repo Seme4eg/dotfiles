@@ -5,8 +5,8 @@ if ! grep -q '^Include = .*/pacman/pacman.conf' /etc/pacman.conf; then
   # that change anyway and remove it.
   sed -i '/HookDir/d' $DOTFILES_PATH/.config/pacman/pacman.conf
 
-  # add user config to main pacman conf
-  sudo sed -i "/^Architecture/ a\Include = $HOME/.config/pacman/pacman.conf" \
+  # add user config to main pacman conf (repo path: ~/.config isn't stowed yet)
+  sudo sed -i "/^Architecture/ a\Include = $DOTFILES_PATH/.config/pacman/pacman.conf" \
     /etc/pacman.conf
 fi
 

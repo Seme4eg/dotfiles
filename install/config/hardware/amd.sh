@@ -7,9 +7,8 @@
 # more performance. To check which drivers are used: 'vulkaninfo --summary' ->
 # driverID should be 'DRIVER_ID_MESA_RADV', not 'DRIVER_ID_AMD_OPEN_SOURCE'
 # support for vulkan api
-sudo pacman -S --noconfirm --needed --asdeps mesa mesa-utils lib32-mesa \
+sudo pacman -S --noconfirm --needed --asdeps mesa lib32-mesa \
   libva-mesa-driver vulkan-radeon lib32-vulkan-radeon
-yay -S --needed --noconfirm amdgpu_top-bin
 vulkaninfo --summary | grep -q AMD_OPEN_SOURCE && sudo pacman -Rns amdvlk lib32-amdvlk
 
 # --- Udev rule to prevent my eGPU being slow on re-plug: ---

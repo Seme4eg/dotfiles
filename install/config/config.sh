@@ -5,6 +5,8 @@ mkdir -p $HOME/.local
 mkdir -p $HOME/.ssh
 # otherwise msmtp fails to create logfile
 mkdir -p $HOME/.cache/msmtp
+# otherwise mpd fails to open its log and db
+mkdir -p $HOME/.local/share/mpd
 # https://github.com/lutris/docs/blob/master/WineDependencies.md#archendeavourosmanjaroother-arch-derivatives
 mkdir -p $HOME/.local/share/wineprefixes
 

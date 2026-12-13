@@ -17,7 +17,7 @@ sudo cp /usr/share/limine/BOOTX64.EFI $dir/
 
 # kernel params are edited in limine.conf, so keep them; on first run take the
 # running kernel's, without the ones GRUB injects
-cmdline=$(sed -n 's/^[[:space:]]*cmdline:[[:space:]]*//p' $dir/limine.conf 2>/dev/null | head -1)
+cmdline=$(sed -n 's/^[[:space:]]*cmdline:[[:space:]]*//p' $dir/limine.conf 2>/dev/null | head -1) || true
 [[ -n $cmdline ]] ||
   cmdline=$(sed -E 's/(^| )(BOOT_IMAGE|initrd)=[^ ]*//g; s/^ +//' /proc/cmdline)
 
