@@ -7,8 +7,8 @@ printf '[Service]\nDynamicUser=false\n' |
   sudo tee /etc/systemd/system/earlyoom.service.d/no-dynamic-user.conf >/dev/null
 
 echo EARLYOOM_ARGS=-m 5 -r 3600 -n \
-  --avoid '(^|/)(init|systemd|Hyprland|sshd)$$' \
-  --prefer '(^|/)(emacs|brave-origin|steam|element)$$' |
+  --avoid '(^|/)(init|systemd|steam|Hyprland|sshd)$$' \
+  --prefer '(^|/)(brave-origin|emacs|element)$$' |
   sudo tee /etc/default/earlyoom >/dev/null
 
 sudo systemctl enable earlyoom.service
