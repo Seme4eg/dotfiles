@@ -1,4 +1,4 @@
 #!/bin/bash
 cur=$(sed 's/low-power/power-saver/' /sys/firmware/acpi/platform_profile)
 p=$(printf 'performance\nbalanced\npower-saver\n' | rofi -dmenu -p profile -select "$cur") &&
-  pkexec tlp "$p"
+  tlpctl set "$p"
