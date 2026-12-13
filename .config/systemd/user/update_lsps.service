@@ -9,6 +9,3 @@ WorkingDirectory=%h/dotfiles/install/config
 ExecStart=sh -c ./pnpm.sh
 StandardOutput=journal
 StandardError=journal
-
-[Install]
-WantedBy=multi-user.target
