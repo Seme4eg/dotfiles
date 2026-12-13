@@ -1,0 +1,7 @@
+#+title: Lenovo ThinkBook X IMH (21NW)
+
+** Sleep: suspend-then-hibernate dropped
+Only s2idle, no S3. Overnight drain ~1.2 W, ~13%/8 h. Tried suspend-then-hibernate (swapfile, ~HibernateDelaySec=1h~) 2026-11: hibernate after RTC wake hangs, screen black, keyboard lit, LED blinking, battery dies, next boot ~Image not found (code -22)~. Hung 8/9 when eGPU used that boot, 0/2 without. Direct ~systemctl hibernate~ 0/3 hung. ~pm_test~ levels + ~test_resume~ pass. Not fixed by: ~modprobe -r amdgpu~, ~HibernateMode=shutdown~, keyboard backlight off, lid open. Logs useless: kernel lines after fs sync never reach disk, hung-task detector off during hibernation. Unchecked suspects: TLP resume+suspend hooks 0.5 s before hibernate, device freeze <1 s after wake, Thunderbolt state after eGPU unplug (~failed to reach state TB_PORT_UP~, ~lost during suspend~). Reverted to plain suspend. Omarchy dropped it too. see reverted commits 03d4108 and 21f4271.
+
+** eGPU eject
+Super+G = sysfs remove, amdgpu teardown ~1 s. Raw unplug ~23 s of timeouts.
