@@ -42,8 +42,7 @@ curl -F 'file=@-' 0x0.st <$SSHDIR/id_ed25519.pub
 - clone secrets into ~/git/secrets repo, not in HOME dir
 
 ** Some bloatware i install whenever i need
-- _okular_ for signing pdfs, for now still searching for more lightweight solution
-  cuz it pulls like 60 packages along with it
+- use ~firefox whatever.pdf~ to edit & sign pdfs or xournalpp for editing/signing pdfs cuz it pulls like 60 packages along with it
 - _font-manager_ - whenever i need to mess with fonts in my system, whether its
   status bar styling or anything else
 - _picard_ - official musicbrainz client
