@@ -1,0 +1,23 @@
+#!/usr/bin/sh
+
+[ "$(id -u)" -eq 0 ] || exec sudo "$0" "$@"
+
+kbds=$(grep -E "^H:.*kbd" /proc/bus/input/devices | grep -o "event[0-9]*")
+set_kbds() {
+  for e in $kbds; do echo $1 >/sys/class/input/$e/device/inhibited; done
+}
+restore() {
+  set_kbds 0
+  echo Y >/sys/module/video/parameters/brightness_switch_enabled
+}
+
+echo 'mouse click to stop'
+sleep 1
+echo N >/sys/module/video/parameters/brightness_switch_enabled
+# inhibit outlives process, unlike a grab: always undo
+trap restore EXIT
+trap exit INT TERM HUP
+set_kbds 1
+
+# /dev/input/mice: 3-byte packets, byte 0 bits 0-2 = left/right/middle button
+stdbuf -oL od -An -tu1 -w3 -v /dev/input/mice | awk '$1 % 8 { exit }'
