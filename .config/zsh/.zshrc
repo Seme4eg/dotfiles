@@ -69,6 +69,16 @@ bindkey '^ ' autosuggest-accept
 # terminal and then press 'h' it will trigger that command as well
 bindkey '^[^H' fzf-history-widget # alt + ctrl + h
 
+# just to stop randomly turning off my laptop when searching for 'off' word in history
+poweroff() {
+  if read -q "?Power off $HOST? [y/N] "; then
+    echo
+    command poweroff "$@"
+  else
+    echo
+  fi
+}
+
 # --- fzf-tab ---
 # set list-colors to enable filename colorizing
 zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
