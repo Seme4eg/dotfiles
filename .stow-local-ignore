@@ -9,5 +9,6 @@ assets
 install
 install.sh
 ^/.*\.org
+^/\.config/go$
 docs
 Makefile
