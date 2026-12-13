@@ -36,9 +36,11 @@ hl.monitor({
 -- rule for randomly connected monitors
 hl.monitor({
   output = "", -- or 1920x1080@60.00Hz
+  -- Many TVs and projectors skip overscan for PC timings:
+  mode = "preferred",
+  -- mode = "modeline 138.50 1920 1968 2000 2080 1080 1083 1088 1111 +hsync -vsync",
   bitdepth = 10,
   cm = "auto",
-  mode = "preferred",
   position = "auto-center-up",
 })
 
