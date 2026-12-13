@@ -218,6 +218,7 @@ hl.window_rule({
   no_blur = true,
   opacity = "1 1",
   fullscreen = true,
+  content = "game",
   no_anim = true,
   rounding = 0,
   -- render_unfocused_fps hypr config var - 15fps default
