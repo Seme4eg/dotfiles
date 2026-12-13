@@ -40,4 +40,5 @@ source $DOTFILES_PATH/install/config/hardware/network.sh
 source $DOTFILES_PATH/install/config/hardware/power_key_and_lid.sh
 
 source $DOTFILES_PATH/install/config/hardware/lenovo.sh
+source $DOTFILES_PATH/install/config/hardware/thermald.sh
 source $DOTFILES_PATH/install/config/hardware/amd.sh
