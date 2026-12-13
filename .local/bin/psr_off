@@ -1,0 +1,39 @@
+#!/usr/bin/bash
+
+# Temporarily disable eDP PSR (Panel Self Refresh) while gaming.
+# FIXME: i915 PSR2 selective fetch blanks eDP on Meteor Lake whenever planes
+#  change (alt-tab, popups, direct scanout) (kernel 7.2.3, BIOS MTCN48WW, 2026-11).
+#  Upstream i915 bug. Retest after kernel/BIOS updates: play without this
+#  script and alt-tab a fullscreen game.
+
+psr_debug="/sys/kernel/debug/dri/0000:00:02.0/i915_edp_psr_debug"
+
+# 0x0 - driver default (PSR2 + selective fetch), 0x1 - PSR disabled
+psr_set() {
+  echo "$1" | sudo tee "$psr_debug" >/dev/null
+  # FIXME: a burst of Enter presses lands in the terminal right after PSR
+  #  switches (cause unknown, likely key repeat) - it would answer the prompt
+  #  and spam empty shell prompts after exit, so swallow it
+  while read -r -s -t 0.5; do :; done
+}
+
+psr_restore() {
+  psr_set 0x0
+  echo "PSR restored. Exiting."
+  exit 0
+}
+
+trapfn() {
+  echo "
+Interrupt received. Restoring PSR..."
+  psr_restore
+}
+
+trap 'trapfn' INT HUP TERM
+
+psr_set 0x1
+echo "PSR disabled."
+
+read -p "Press Enter to restore PSR..."
+
+psr_restore
